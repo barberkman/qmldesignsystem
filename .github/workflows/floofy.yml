@@ -1,8 +1,10 @@
 # Builds Floofy with this version of the design system and starts it, so that a change here that
 # breaks the app shows before its next release. The steps are those of Floofy's release workflow.
+# After a change in Floofy it can be started by hand, with "Run workflow" on the Actions page.
 name: Floofy
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: [src/**, CMakeLists.txt, .github/workflows/floofy.yml]
