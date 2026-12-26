@@ -1,0 +1,7 @@
+# Build output
+build/
+
+# Per-user files from Visual Studio, Qt Creator and CMake
+.vs/
+CMakeLists.txt.user*
+CMakeUserPresets.json
