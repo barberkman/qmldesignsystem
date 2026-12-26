@@ -19,6 +19,7 @@ add_subdirectory(src)
 
 if(PROJECT_IS_TOP_LEVEL)
     enable_testing()
+    add_subdirectory(examples)
     add_subdirectory(gallery)
     add_subdirectory(tests)
 endif()

@@ -68,7 +68,7 @@ T.ApplicationWindow {
                 onActivated: (index) => Theme.mode = ["system", "light", "dark"][index]
             }
             Loader {
-                source: window.examples[window.currentIndex] + "Example.qml"
+                source: "qrc:/qt/qml/Examples/" + window.examples[window.currentIndex] + "Example.qml"
             }
         }
     }

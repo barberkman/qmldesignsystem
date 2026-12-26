@@ -9,14 +9,15 @@
 #include <QTest>
 #include <QtQml/qqmlextensionplugin.h>
 
+Q_IMPORT_QML_PLUGIN(ExamplesPlugin)
 Q_IMPORT_QML_PLUGIN(QmlDesignSystemPlugin)
 
-static const QString kModuleDir = ":/qt/qml/Gallery";
+static const QString kExamplesDir = ":/qt/qml/Examples";
 
 // "Button" for ButtonExample.qml, and so on.
 static QStringList exampleNames()
 {
-    QStringList names = QDir(kModuleDir).entryList({"*Example.qml"}, QDir::Files, QDir::Name);
+    QStringList names = QDir(kExamplesDir).entryList({"*Example.qml"}, QDir::Files, QDir::Name);
     for (QString &name : names)
         name.chop(qstrlen("Example.qml"));
     return names;
@@ -38,7 +39,7 @@ static bool renderExample(QQmlEngine &engine, const QString &name, const QString
     QObject *theme = engine.singletonInstance<QObject *>("QmlDesignSystem", "Theme");
     theme->setProperty("mode", mode);
 
-    QQmlComponent component(&engine, QUrl("qrc:/qt/qml/Gallery/" + name + "Example.qml"));
+    QQmlComponent component(&engine, QUrl("qrc" + kExamplesDir + "/" + name + "Example.qml"));
     std::unique_ptr<QObject> object(component.create());
     auto *item = qobject_cast<QQuickItem *>(object.get());
     if (!item) {
