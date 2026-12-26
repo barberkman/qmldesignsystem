@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-const read = (...path) => readFileSync(join(root, ...path), "utf8").replaceAll("\r\n", "\n");
+// Git may have checked the files out with the line ends of Windows.
+export const read = (...path) => readFileSync(join(root, ...path), "utf8").replaceAll("\r\n", "\n");
 
 // What the components have from their base types and is used often. The rest is in Qt's documentation.
 const inherited = {

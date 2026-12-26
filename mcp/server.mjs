@@ -5,9 +5,9 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { check } from "./check.mjs";
-import { component, componentNames, components, preview, root, searchIcons, tokens } from "./catalog.mjs";
+import { component, componentNames, components, preview, read, root, searchIcons, tokens } from "./catalog.mjs";
 
-const version = readFileSync(join(root, "CMakeLists.txt"), "utf8").match(/VERSION (\d+\.\d+\.\d+)/)[1];
+const version = read("CMakeLists.txt").match(/VERSION (\d+\.\d+\.\d+)/)[1];
 
 const instructions = `QmlDesignSystem is a design system for Qt Quick: a theme with light and dark mode, and components whose names start with Ds. \
 When you write or change QML in a project that imports QmlDesignSystem, build it from these components and tokens. \
@@ -152,7 +152,7 @@ const tools = [
         name: "get_setup",
         description: "Explains how to add the QML design system to a Qt 6 project: CMake, the C++ line it needs, and the window an app starts from.",
         inputSchema: { type: "object", properties: {} },
-        run: () => [text(readFileSync(join(root, "README.md"), "utf8").match(/## Use it in an app\n([^]*?)(?=\n## )/)[1].trim())],
+        run: () => [text(read("README.md").match(/## Use it in an app\n([^]*?)(?=\n## )/)[1].trim())],
     },
 ];
 

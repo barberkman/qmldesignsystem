@@ -1,6 +1,7 @@
 // node --test mcp/server.test.mjs
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -137,8 +138,9 @@ before(() => {
     answers = createInterface({ input: server.stdout })[Symbol.asyncIterator]();
 });
 
-after(() => {
+after(async () => {
     server.kill();
+    await once(server, "exit"); // Windows does not remove the folder a process runs in
     rmSync(folder, { recursive: true });
 });
 
